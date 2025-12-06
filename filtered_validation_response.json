@@ -1,0 +1,997 @@
+{
+  "success": true,
+  "status": 200,
+  "data": {
+    "completed_at": "Thu, 04 Dec 2025 04:42:41 GMT",
+    "job_id": "ab6bc5c4-15ee-4cb7-acd6-f3af05bbd92e",
+    "job_type": "compliance_validation",
+    "processing_time_seconds": 67.5146312713623,
+    "results": {
+      "document_filename": "while_serving_outside_counsel_spectrum.txt",
+      "message": "0 rule(s) failed. 12 recommendation(s) available.",
+      "metadata": {
+        "chunks_processed": 1,
+        "job_id": "ab6bc5c4-15ee-4cb7-acd6-f3af05bbd92e",
+        "processed_at": "Thu, 04 Dec 2025 04:42:41 GMT",
+        "processing_duration_seconds": 67.5146312713623,
+        "request_id": "ab6bc5c4-15ee-4cb7-acd6-f3af05bbd92e",
+        "rules_validated": 42,
+        "user_id": 1,
+        "passed": 25,
+        "failed": 0,
+        "skipped": 8,
+        "partial": 9,
+        "rule_pass_percentage": 100,
+        "total_variables": 37,
+        "extracted_variables": 14
+      },
+      "policy_name": "Insider Trading Restrictions",
+      "rules": [
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "The document reveals non-public information about Spectrum Pharmaceuticals, and the extracted variables confirm that the information is material and not publicly available.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "The material is non-public if it is information material and not publicly available.",
+          "expression": "(= isNonPublicMaterialInformation\n   (and isInformationMaterial\n        (not isInformationPublic)))",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_001",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isInformationMaterial": true,
+            "isInformationPublic": false,
+            "isNonPublicMaterialInformation": true
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "The document shows that the public release of the information occurred the day after Grewal sold his shares, and the extracted variables confirm that less than one full trading day had elapsed since the public release.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "The information is not considered public if less than one full trading day has elapsed since its public release.",
+          "expression": "(=> (< fullTradingDaysElapsedSincePublicRelease\n       1)\n    (not isInformationPublic))",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_002",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "fullTradingDaysElapsedSincePublicRelease": 0,
+            "isInformationPublic": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The extracted variables indicate that Shivbir Grewal was aware of material non-public information, but the transaction was still permitted.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "A transaction is not permitted if the individual is aware of material non-public information.",
+          "expression": "(=> isAwareOfMaterialNonPublicInformation\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_003",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The extracted variables show that Shivbir Grewal was aware of material non-public information and had control over the account, but the transaction was still permitted.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "A transaction is not permitted if the individual is aware of material non-public information and has control over the account.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         hasControlOverAccount)\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_004",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "hasControlOverAccount": true,
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: ",
+          "boolean_result": null,
+          "description": "A transaction is permitted if the individual is aware of material non-public information and the transaction type is an option exercise with cash or withholding.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         (= transactionType\n            OPTION_EXERCISE_CASH_OR_WITHHOLDING))\n    isTransactionPermitted)",
+          "message": "Skipped: Cannot determine result with missing variables: ",
+          "missing_variables": [],
+          "passed": null,
+          "rule_id": "RULE_005",
+          "rule_type": "smt_boolean",
+          "status": "PARTIAL",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false,
+            "transactionType": "TRANSACTIONTYPE_OTHER"
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: "
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: ",
+          "boolean_result": null,
+          "description": "A transaction is permitted if the individual is aware of material non-public information and the transaction type is shares withheld for tax.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         (= transactionType\n            SHARES_WITHHELD_FOR_TAX))\n    isTransactionPermitted)",
+          "message": "Skipped: Cannot determine result with missing variables: ",
+          "missing_variables": [],
+          "passed": null,
+          "rule_id": "RULE_006",
+          "rule_type": "smt_boolean",
+          "status": "PARTIAL",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false,
+            "transactionType": "TRANSACTIONTYPE_OTHER"
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: "
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The transaction type is not an underlying stock sale, and the extracted variables do not provide sufficient information to determine the transaction type.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "A transaction is not permitted if the individual is aware of material non-public information and the transaction type is an underlying stock sale.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         (= transactionType\n            UNDERLYING_STOCK_SALE))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_007",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false,
+            "transactionType": "TRANSACTIONTYPE_OTHER"
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The transaction type is not a cashless option exercise, and the extracted variables do not provide sufficient information to determine the transaction type.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "A transaction is not permitted if the individual is aware of material non-public information and the transaction type is a cashless option exercise.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         (= transactionType\n            CASHLESS_OPTION_EXERCISE))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_008",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false,
+            "transactionType": "TRANSACTIONTYPE_OTHER"
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The transaction type is not a market sale for exercise costs, and the extracted variables do not provide sufficient information to determine the transaction type.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "A transaction is not permitted if the individual is aware of material non-public information and the transaction type is a market sale for exercise costs.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         (= transactionType\n            MARKET_SALE_FOR_EXERCISE_COSTS))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_009",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false,
+            "transactionType": "TRANSACTIONTYPE_OTHER"
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: ",
+          "boolean_result": null,
+          "description": "A transaction is permitted if the individual is aware of material non-public information and the stock award transaction type is a stock award tax withholding.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         (= stockAwardTransactionType\n            STOCK_AWARD_TAX_WITHHOLDING))\n    isTransactionPermitted)",
+          "message": "Skipped: Cannot determine result with missing variables: ",
+          "missing_variables": [],
+          "passed": null,
+          "rule_id": "RULE_010",
+          "rule_type": "smt_boolean",
+          "status": "PARTIAL",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false,
+            "stockAwardTransactionType": "STOCKAWARDTRANSACTIONTYPE_OTHER"
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: "
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The stock award transaction type is not vested shares open market sale, and the extracted variables do not provide sufficient information to determine the transaction type.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "The transaction is not permitted if the individual is aware of material non-public information and the stock award transaction type is vested shares open market sale.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         (= stockAwardTransactionType\n            VESTED_SHARES_OPEN_MARKET_SALE))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_011",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false,
+            "stockAwardTransactionType": "STOCKAWARDTRANSACTIONTYPE_OTHER"
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: ",
+          "boolean_result": null,
+          "description": "The transaction is permitted if the individual is aware of material non-public information and is operating under a 10b5-1 plan.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         isUnder10b5_1Plan)\n    isTransactionPermitted)",
+          "message": "Skipped: Cannot determine result with missing variables: ",
+          "missing_variables": [],
+          "passed": null,
+          "rule_id": "RULE_012",
+          "rule_type": "smt_boolean",
+          "status": "PARTIAL",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false,
+            "isUnder10b5_1Plan": false
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: "
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: isDividendReinvestmentFromExistingShares",
+          "boolean_result": null,
+          "description": "The transaction is permitted if the individual is aware of material non-public information and the transaction involves dividend reinvestment from existing shares.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         isDividendReinvestmentFromExistingShares)\n    isTransactionPermitted)",
+          "message": "Skipped: Cannot determine result with missing variables: isDividendReinvestmentFromExistingShares",
+          "missing_variables": [
+            "isDividendReinvestmentFromExistingShares"
+          ],
+          "passed": null,
+          "rule_id": "RULE_013",
+          "rule_type": "smt_boolean",
+          "status": "PARTIAL",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isDividendReinvestmentFromExistingShares": null,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: isDividendReinvestmentFromExistingShares"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isInEventSpecificRestrictedPeriod)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The extracted variables do not provide sufficient information to determine if the individual is in an event-specific restricted period or operating under a 10b5-1 plan.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "The transaction is not permitted if the individual is in an event-specific restricted period and is not operating under a 10b5-1 plan.",
+          "expression": "(=> (and isInEventSpecificRestrictedPeriod\n         (not isUnder10b5_1Plan))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isInEventSpecificRestrictedPeriod)",
+          "passed": true,
+          "rule_id": "RULE_014",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isInEventSpecificRestrictedPeriod": null,
+            "isTransactionPermitted": false,
+            "isUnder10b5_1Plan": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "The extracted variables confirm that Shivbir Grewal was aware of material non-public information about Spectrum Pharmaceuticals and the transaction involved securities of that company.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "The transaction is not permitted if the individual is aware of material non-public information about another company and the transaction involves securities of that other company.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformationAboutOtherCompany\n         isTransactionInOtherCompanySecurities)\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_015",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformationAboutOtherCompany": true,
+            "isTransactionInOtherCompanySecurities": true,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "Shivbir Grewal tipped his wife Preetinder Grewal, who sold all of her Spectrum shares based on nonpublic information, violating the rule.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "Tipping is prohibited if the individual is aware of material non-public information or aware of material non-public information about another company.",
+          "expression": "(=> (or isAwareOfMaterialNonPublicInformation\n        isAwareOfMaterialNonPublicInformationAboutOtherCompany)\n    isTippingProhibited)",
+          "message": "Boolean evaluation: satisfied",
+          "passed": true,
+          "rule_id": "RULE_016",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isAwareOfMaterialNonPublicInformationAboutOtherCompany": true,
+            "isTippingProhibited": true
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isCoveredPerson)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "There is no evidence of a short sale transaction in the document.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "The transaction is not permitted if the individual is a covered person and the transaction is a short sale.",
+          "expression": "(=> (and isCoveredPerson\n         isShortSaleTransaction)\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isCoveredPerson)",
+          "passed": true,
+          "rule_id": "RULE_017",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isCoveredPerson": null,
+            "isShortSaleTransaction": false,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: isShortSaleProhibited",
+          "boolean_result": null,
+          "description": "Short sales are prohibited.",
+          "expression": "(= isShortSaleProhibited\n   true)",
+          "message": "Skipped: Cannot determine result with missing variables: isShortSaleProhibited",
+          "missing_variables": [
+            "isShortSaleProhibited"
+          ],
+          "passed": null,
+          "rule_id": "RULE_018",
+          "rule_type": "smt_boolean",
+          "status": "SKIPPED",
+          "variables": {
+            "isShortSaleProhibited": null
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: isShortSaleProhibited"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: shortSaleType",
+          "boolean_result": null,
+          "description": "A short sale transaction is either a standard short sale or a sale against the box.",
+          "expression": "(= isShortSaleTransaction\n   (or (= shortSaleType\n          STANDARD_SHORT_SALE)\n       (= shortSaleType\n          SALE_AGAINST_THE_BOX)))",
+          "message": "Skipped: Cannot determine result with missing variables: shortSaleType",
+          "missing_variables": [
+            "shortSaleType"
+          ],
+          "passed": null,
+          "rule_id": "RULE_019",
+          "rule_type": "smt_boolean",
+          "status": "PARTIAL",
+          "variables": {
+            "isShortSaleTransaction": false,
+            "shortSaleType": null
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: shortSaleType"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isDerivativesTrading)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "There is no evidence of derivatives trading in the document.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "The transaction is not permitted if it involves derivatives trading.",
+          "expression": "(=> isDerivativesTrading\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isDerivativesTrading)",
+          "passed": true,
+          "rule_id": "RULE_020",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isDerivativesTrading": null,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: derivativeTransactionType, isDerivativesTrading",
+          "boolean_result": null,
+          "description": "The document indicates derivatives trading if the derivative transaction type is exchange-traded put options, exchange-traded call options, or forward transactions.",
+          "expression": "(=> (or (= derivativeTransactionType\n           EXCHANGE_TRADED_PUT_OPTIONS)\n        (= derivativeTransactionType\n           EXCHANGE_TRADED_CALL_OPTIONS)\n        (= derivativeTransactionType\n           FORWARD_TRANSACTIONS))\n    isDerivativesTrading)",
+          "message": "Skipped: Cannot determine result with missing variables: derivativeTransactionType, isDerivativesTrading",
+          "missing_variables": [
+            "derivativeTransactionType",
+            "isDerivativesTrading"
+          ],
+          "passed": null,
+          "rule_id": "RULE_021",
+          "rule_type": "smt_boolean",
+          "status": "SKIPPED",
+          "variables": {
+            "derivativeTransactionType": null,
+            "isDerivativesTrading": null
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: derivativeTransactionType, isDerivativesTrading"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isHedgingTransaction)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "There is no evidence of a hedging transaction in the document.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "A transaction is not permitted if it is a hedging transaction.",
+          "expression": "(=> isHedgingTransaction\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isHedgingTransaction)",
+          "passed": true,
+          "rule_id": "RULE_022",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isHedgingTransaction": null,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: hedgingTransactionType, isHedgingTransaction",
+          "boolean_result": null,
+          "description": "A transaction is considered a hedging transaction if the hedging transaction type is prepaid variable forward contracts, equity swaps, collars, or exchange funds.",
+          "expression": "(=> (or (= hedgingTransactionType\n           PREPAID_VARIABLE_FORWARD_CONTRACTS)\n        (= hedgingTransactionType\n           EQUITY_SWAPS)\n        (= hedgingTransactionType\n           COLLARS)\n        (= hedgingTransactionType\n           EXCHANGE_FUNDS))\n    isHedgingTransaction)",
+          "message": "Skipped: Cannot determine result with missing variables: hedgingTransactionType, isHedgingTransaction",
+          "missing_variables": [
+            "hedgingTransactionType",
+            "isHedgingTransaction"
+          ],
+          "passed": null,
+          "rule_id": "RULE_023",
+          "rule_type": "smt_boolean",
+          "status": "SKIPPED",
+          "variables": {
+            "hedgingTransactionType": null,
+            "isHedgingTransaction": null
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: hedgingTransactionType, isHedgingTransaction"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isHedgingTransaction)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "There is no evidence of a hedging transaction in the document.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "A transaction is not permitted if it is a hedging transaction.",
+          "expression": "(=> isHedgingTransaction\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isHedgingTransaction)",
+          "passed": true,
+          "rule_id": "RULE_024",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isHedgingTransaction": null,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: securitiesHoldingType)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "There is no evidence of a margin account in the document.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "A transaction is not permitted if the securities holding type is a margin account.",
+          "expression": "(=> (= securitiesHoldingType\n       MARGIN_ACCOUNT)\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: securitiesHoldingType)",
+          "passed": true,
+          "rule_id": "RULE_025",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isTransactionPermitted": false,
+            "securitiesHoldingType": null
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: securitiesHoldingType)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "There is no evidence of loan collateral in the document.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "A transaction is not permitted if the securities holding type is loan collateral.",
+          "expression": "(=> (= securitiesHoldingType\n       LOAN_COLLATERAL)\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: securitiesHoldingType)",
+          "passed": true,
+          "rule_id": "RULE_026",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isTransactionPermitted": false,
+            "securitiesHoldingType": null
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: isMarginOrPledgeHoldingProhibited",
+          "boolean_result": null,
+          "description": "Margin or pledge holding is prohibited.",
+          "expression": "(= isMarginOrPledgeHoldingProhibited\n   true)",
+          "message": "Skipped: Cannot determine result with missing variables: isMarginOrPledgeHoldingProhibited",
+          "missing_variables": [
+            "isMarginOrPledgeHoldingProhibited"
+          ],
+          "passed": null,
+          "rule_id": "RULE_027",
+          "rule_type": "smt_boolean",
+          "status": "SKIPPED",
+          "variables": {
+            "isMarginOrPledgeHoldingProhibited": null
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: isMarginOrPledgeHoldingProhibited"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: daysStandingOrderInEffect)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "There is no evidence of a standing order in effect for more than 3 days in the document.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "A transaction is not permitted if it is not under a 10b5-1 plan and the standing order has been in effect for more than 3 days.",
+          "expression": "(=> (and (not isUnder10b5_1Plan)\n         (> daysStandingOrderInEffect\n            3))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: daysStandingOrderInEffect)",
+          "passed": true,
+          "rule_id": "RULE_028",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "daysStandingOrderInEffect": null,
+            "isTransactionPermitted": false,
+            "isUnder10b5_1Plan": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver error (fallback to boolean): The formula '(((! False) & (3 < daysStandingOrderInEffect)) -> (! False))' is not well-formed"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: isPolicyApplicableAfterTermination",
+          "boolean_result": null,
+          "description": "The policy remains applicable after termination.",
+          "expression": "(= isPolicyApplicableAfterTermination\n   true)",
+          "message": "Skipped: Cannot determine result with missing variables: isPolicyApplicableAfterTermination",
+          "missing_variables": [
+            "isPolicyApplicableAfterTermination"
+          ],
+          "passed": null,
+          "rule_id": "RULE_029",
+          "rule_type": "smt_boolean",
+          "status": "SKIPPED",
+          "variables": {
+            "isPolicyApplicableAfterTermination": null
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: isPolicyApplicableAfterTermination"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: daysElapsedSinceEmploymentOrDirectorshipEnded)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "There is no evidence of employment or directorship in the document.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "A transaction is not permitted if the individual is aware of material non-public information and has been out of employment or directorship for more than 0 days.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         (> daysElapsedSinceEmploymentOrDirectorshipEnded\n            0))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: daysElapsedSinceEmploymentOrDirectorshipEnded)",
+          "passed": true,
+          "rule_id": "RULE_030",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "daysElapsedSinceEmploymentOrDirectorshipEnded": null,
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver error (fallback to boolean): The formula '((True & (0 < daysElapsedSinceEmploymentOrDirectorshipEnded)) -> (! False))' is not well-formed"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: daysElapsedSinceEmploymentOrDirectorshipEnded)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "Shivbir Grewal was aware of material non-public information and tipped his wife, violating the rule.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "The tipping of material non-public information is prohibited if the individual is aware of such information and has been employed or held a directorship in the past.",
+          "expression": "(=> (and isAwareOfMaterialNonPublicInformation\n         (> daysElapsedSinceEmploymentOrDirectorshipEnded\n            0))\n    isTippingProhibited)",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: daysElapsedSinceEmploymentOrDirectorshipEnded)",
+          "passed": true,
+          "rule_id": "RULE_031",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "daysElapsedSinceEmploymentOrDirectorshipEnded": null,
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTippingProhibited": true
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver error (fallback to boolean): The formula '((True & (0 < daysElapsedSinceEmploymentOrDirectorshipEnded)) -> True)' is not well-formed"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: isRestrictedPerson, isInQuarterlyRestrictedPeriod, isDesignatedForPreClearance",
+          "boolean_result": null,
+          "description": "A restricted person is either in a quarterly restricted period or designated for pre-clearance.",
+          "expression": "(=> isRestrictedPerson\n    (or isInQuarterlyRestrictedPeriod\n        isDesignatedForPreClearance))",
+          "message": "Skipped: Cannot determine result with missing variables: isRestrictedPerson, isInQuarterlyRestrictedPeriod, isDesignatedForPreClearance",
+          "missing_variables": [
+            "isRestrictedPerson",
+            "isInQuarterlyRestrictedPeriod",
+            "isDesignatedForPreClearance"
+          ],
+          "passed": null,
+          "rule_id": "RULE_032",
+          "rule_type": "smt_boolean",
+          "status": "SKIPPED",
+          "variables": {
+            "isDesignatedForPreClearance": null,
+            "isInQuarterlyRestrictedPeriod": null,
+            "isRestrictedPerson": null
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: isRestrictedPerson, isInQuarterlyRestrictedPeriod, isDesignatedForPreClearance"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: isDirector, daysElapsedSinceEmploymentOrDirectorshipEnded, isRestrictedPerson",
+          "boolean_result": null,
+          "description": "A director is considered a restricted person if they have ended their employment or directorship within the last 180 days.",
+          "expression": "(=> (and isDirector\n         (<= daysElapsedSinceEmploymentOrDirectorshipEnded\n             180))\n    isRestrictedPerson)",
+          "message": "Skipped: Cannot determine result with missing variables: isDirector, daysElapsedSinceEmploymentOrDirectorshipEnded, isRestrictedPerson",
+          "missing_variables": [
+            "isDirector",
+            "daysElapsedSinceEmploymentOrDirectorshipEnded",
+            "isRestrictedPerson"
+          ],
+          "passed": null,
+          "rule_id": "RULE_033",
+          "rule_type": "smt_boolean",
+          "status": "SKIPPED",
+          "variables": {
+            "daysElapsedSinceEmploymentOrDirectorshipEnded": null,
+            "isDirector": null,
+            "isRestrictedPerson": null
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: isDirector, daysElapsedSinceEmploymentOrDirectorshipEnded, isRestrictedPerson"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: isExecutiveOfficer, daysElapsedSinceEmploymentOrDirectorshipEnded, isRestrictedPerson",
+          "boolean_result": null,
+          "description": "An executive officer is considered a restricted person if they have ended their employment or directorship within the last 180 days.",
+          "expression": "(=> (and isExecutiveOfficer\n         (<= daysElapsedSinceEmploymentOrDirectorshipEnded\n             180))\n    isRestrictedPerson)",
+          "message": "Skipped: Cannot determine result with missing variables: isExecutiveOfficer, daysElapsedSinceEmploymentOrDirectorshipEnded, isRestrictedPerson",
+          "missing_variables": [
+            "isExecutiveOfficer",
+            "daysElapsedSinceEmploymentOrDirectorshipEnded",
+            "isRestrictedPerson"
+          ],
+          "passed": null,
+          "rule_id": "RULE_034",
+          "rule_type": "smt_boolean",
+          "status": "SKIPPED",
+          "variables": {
+            "daysElapsedSinceEmploymentOrDirectorshipEnded": null,
+            "isExecutiveOfficer": null,
+            "isRestrictedPerson": null
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: isExecutiveOfficer, daysElapsedSinceEmploymentOrDirectorshipEnded, isRestrictedPerson"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isRestrictedPerson, isInQuarterlyRestrictedPeriod)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The individual is not in a quarterly restricted period, and the rule does not apply.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "A transaction is not permitted if the individual is a restricted person, is in a quarterly restricted period, and is not under a 10b5-1 plan.",
+          "expression": "(=> (and isRestrictedPerson\n         isInQuarterlyRestrictedPeriod\n         (not isUnder10b5_1Plan))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isRestrictedPerson, isInQuarterlyRestrictedPeriod)",
+          "passed": true,
+          "rule_id": "RULE_035",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isInQuarterlyRestrictedPeriod": null,
+            "isRestrictedPerson": null,
+            "isTransactionPermitted": false,
+            "isUnder10b5_1Plan": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isRestrictedPerson, isDesignatedForPreClearance, isTransactionPreApproved)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The individual is not designated for pre-clearance, and the rule does not apply.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "A transaction is not permitted if the individual is a restricted person, is designated for pre-clearance, has not received pre-approval for the transaction, and is not under a 10b5-1 plan.",
+          "expression": "(=> (and isRestrictedPerson\n         isDesignatedForPreClearance\n         (not isTransactionPreApproved)\n         (not isUnder10b5_1Plan))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isRestrictedPerson, isDesignatedForPreClearance, isTransactionPreApproved)",
+          "passed": true,
+          "rule_id": "RULE_036",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isDesignatedForPreClearance": null,
+            "isRestrictedPerson": null,
+            "isTransactionPermitted": false,
+            "isTransactionPreApproved": null,
+            "isUnder10b5_1Plan": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isTransactionPreApproved, daysElapsedSincePreApproval)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "There is no pre-approval for the transaction, and the rule is not applicable.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "A pre-approved transaction is no longer permitted if more than 3 days have elapsed since the pre-approval.",
+          "expression": "(=> (and isTransactionPreApproved\n         (> daysElapsedSincePreApproval\n            3))\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isTransactionPreApproved, daysElapsedSincePreApproval)",
+          "passed": true,
+          "rule_id": "RULE_037",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "daysElapsedSincePreApproval": null,
+            "isTransactionPermitted": false,
+            "isTransactionPreApproved": null
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver error (fallback to boolean): The formula '((isTransactionPreApproved & (3 < daysElapsedSincePreApproval)) -> (! False))' is not well-formed"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isTransactionPreApproved)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: failed",
+            "reasoning": "The individual is aware of material non-public information, and the transaction is not permitted.",
+            "remediation_suggestions": "",
+            "status": "FAILED"
+          },
+          "description": "A pre-approved transaction is not permitted if the individual is aware of material non-public information.",
+          "expression": "(=> (and isTransactionPreApproved\n         isAwareOfMaterialNonPublicInformation)\n    (not isTransactionPermitted))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: isTransactionPreApproved)",
+          "passed": true,
+          "rule_id": "RULE_038",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "isAwareOfMaterialNonPublicInformation": true,
+            "isTransactionPermitted": false,
+            "isTransactionPreApproved": null
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: ",
+          "boolean_result": null,
+          "description": "A transaction is permitted if it is under a 10b5-1 plan.",
+          "expression": "(=> isUnder10b5_1Plan\n    isTransactionPermitted)",
+          "message": "Skipped: Cannot determine result with missing variables: ",
+          "missing_variables": [],
+          "passed": null,
+          "rule_id": "RULE_039",
+          "rule_type": "smt_boolean",
+          "status": "PARTIAL",
+          "variables": {
+            "isTransactionPermitted": false,
+            "isUnder10b5_1Plan": false
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: "
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: isDesignatedForPreClearance",
+          "boolean_result": null,
+          "description": "A transaction under a 10b5-1 plan is permitted, regardless of whether the individual is designated for pre-clearance.",
+          "expression": "(=> isUnder10b5_1Plan\n    (not (=> isDesignatedForPreClearance\n             (not isTransactionPermitted))))",
+          "message": "Skipped: Cannot determine result with missing variables: isDesignatedForPreClearance",
+          "missing_variables": [
+            "isDesignatedForPreClearance"
+          ],
+          "passed": null,
+          "rule_id": "RULE_040",
+          "rule_type": "smt_boolean",
+          "status": "PARTIAL",
+          "variables": {
+            "isDesignatedForPreClearance": null,
+            "isTransactionPermitted": false,
+            "isUnder10b5_1Plan": false
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: isDesignatedForPreClearance"
+        },
+        {
+          "boolean_message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: is10b5_1PlanApproved)",
+          "boolean_result": true,
+          "contextual_validation": {
+            "failure_explanation": "",
+            "message": "LLM Judge: passed",
+            "reasoning": "The transaction is not under a 10b5-1 plan, and the rule is satisfied.",
+            "remediation_suggestions": "",
+            "status": "PASSED"
+          },
+          "description": "The document indicates that the transaction is not under a 10b5-1 plan if the 10b5-1 plan has not been approved.",
+          "expression": "(=> (not is10b5_1PlanApproved)\n    (not isUnder10b5_1Plan))",
+          "message": "Boolean evaluation: satisfied (determined via partial evaluation despite missing: is10b5_1PlanApproved)",
+          "passed": true,
+          "rule_id": "RULE_041",
+          "rule_type": "smt_boolean",
+          "status": "PASSED",
+          "variables": {
+            "is10b5_1PlanApproved": null,
+            "isUnder10b5_1Plan": false
+          },
+          "formal_validation_result": true,
+          "formal_validation_message": "SMT solver: satisfied"
+        },
+        {
+          "boolean_message": "Skipped: Cannot determine result with missing variables: hasExceptionApproval",
+          "boolean_result": null,
+          "description": "The transaction is permitted if an exception approval has been obtained.",
+          "expression": "(=> hasExceptionApproval\n    isTransactionPermitted)",
+          "message": "Skipped: Cannot determine result with missing variables: hasExceptionApproval",
+          "missing_variables": [
+            "hasExceptionApproval"
+          ],
+          "passed": null,
+          "rule_id": "RULE_042",
+          "rule_type": "smt_boolean",
+          "status": "PARTIAL",
+          "variables": {
+            "hasExceptionApproval": null,
+            "isTransactionPermitted": false
+          },
+          "formal_validation_result": null,
+          "formal_validation_message": "Skipped: Cannot determine result with missing variables: hasExceptionApproval"
+        }
+      ]
+    }
+  }
+}
